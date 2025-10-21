@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#070609">
+<title>— pour Laurah —</title>
+<meta name="description" content="Une lettre sombre et brute. Déclaration noire / rock pour Laurah.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #070609;
+    --card: #0f1113;
+    --accent: #b51a2c; 
+    --muted: #9aa0a6;
+    --glass: rgba(255,255,255,0.03);
+  }
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(600px 400px at 10% 20%, rgba(139,18,28,0.10), transparent 6%),
+      radial-gradient(500px 300px at 90% 80%, rgba(20,20,40,0.06), transparent 8%),
+      linear-gradient(180deg, var(--bg), #020203 60%);
+    color: #e8e8ea;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+  }
+
+  .stage {
+    width: 100%;
+    max-width: 980px;
+    border-radius: 18px;
+    padding: 38px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7), inset 0 1px 0 var(--glass);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.02);
+  }
+
+  /* Rune header */
+  .rune {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+  .rune .mark {
+    width: 68px;
+    height: 68px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0e0f11, rgba(255,255,255,0.01));
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.02);
+  }
+  .rune svg {
+    width: 46px;
+    height: 46px;
+    opacity: 0.95;
+    filter: drop-shadow(0 6px 18px rgba(179,59,74,0.12));
+  }
+
+  h1 {
+    font-family: "Cinzel", Georgia, serif;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: 28px;
+    color: #f7f7f8;
+    text-transform: none;
+  }
+  p.sub {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    margin-top: 22px;
+  }
+
+  /* main letter area */
+  .letter {
+    background: linear-gradient(180deg, rgba(255,255,255,0.006), rgba(255,255,255,0.004));
+    border: 1px solid rgba(255,255,255,0.02);
+    padding: 28px;
+    border-radius: 12px;
+    min-height: 320px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .paper {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size: 18px;
+    line-height: 1.7;
+    color: #efeef0;
+    letter-spacing: 0.2px;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.6);
+    white-space: pre-wrap;
+  }
+
+  .sig {
+    margin-top: 28px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .sig .glyph {
+    width: 54px;
+    height: 54px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    background: linear-gradient(135deg, rgba(179,59,74,0.08), rgba(0,0,0,0.06));
+    border: 1px solid rgba(255,255,255,0.02);
+    font-family: monospace;
+    color: #f1e9ea;
+    transform: rotate(-8deg);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  }
+  .sig .by {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .side {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: stretch;
+  }
+
+  .monolith {
+    height: 240px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border: 1px solid rgba(255,255,255,0.02);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Responsive */
+  @media (max-width: 920px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .monolith {
+      height: 200px;
+    }
+  }
+
+  /* Animations */
+  @keyframes wobble {
+    0% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-6px) rotate(-2deg);
+    }
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+  .mark-wobble {
+    animation: wobble 6.4s ease-in-out infinite;
+    transform-origin: center;
+  }
+</style>
+</head>
+<body>
+  <div class="stage grain" role="main" aria-label="Lettre">
+    <!-- En-tête visuel -->
+    <div class="rune">
+      <div class="mark mark-wobble" aria-hidden="true">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0%" stop-color="#b33b4a" />
+              <stop offset="100%" stop-color="#3b1b2b" />
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="12" fill="url(#g1)" />
+          <g transform="translate(12,12) scale(0.76)" fill="none" stroke="#110507" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.96">
+            <path d="M10 56 C 28 18, 62 18, 82 56" />
+            <path d="M26 44 L36 70 L50 54 L64 70 L74 44" />
+            <circle cx="50" cy="24" r="6" />
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1>— pour Laurah —</h1>
+        <p class="sub">une lettre noire, courte comme une nuit</p>
+      </div>
+    </div>
+
+    <!-- Layout principal -->
+    <div class="layout">
+      <!-- Lettre -->
+      <div class="letter">
+        <div class="paper" id="paper" aria-live="polite">
+—  
+elle n’a pas besoin qu’on l’explique.
+la nuit l’entoure comme une vieille guitare,
+et chaque note saigne un tracé lumineux.
+
+je suis juste une main qui apprend encore
+à contenir la tempête que tu fais en moi.
+—
+        </div>
+        <div class="sig">
+          <div class="glyph">︻</div>
+          <div class="by">signé noctis</div>
+        </div>
+      </div>
+
+      <!-- Side panel -->
+      <div class="side">
+        <div class="monolith" aria-hidden="true">
+          <!-- Placeholder pour l’instant -->
+          <svg width="64" height="64" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="100" height="100" rx="12" fill="url(#grad1)" />
+            <defs>
+              <linearGradient id="grad1" x1="0" y1="0" x2="100" y2="100">
+                <stop offset="0%" stop-color="#b33b4a" />
+                <stop offset="100%" stop-color="#3b1b2b" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    // Audio principal : musique de fond
+    const bgMusic = new Audio("https://cdn.simplecast.com/audio/9be8d669-6a7a-41de-9c48-562118e6258d/episodes/646fce06-8245-4a7f-b1d9-437f2d1fa8bb/audio/153b6dca-c5f7-49a6-8d7a-cb572476fb9c/default_tc.mp3");
+    bgMusic.loop = true;
+    bgMusic.volume = 0.18;
+
+    // Audio clic : son d'impact (exemple)
+    const clickSound = new Audio("https://freesound.org/data/previews/522/522399_11035585-lq.mp3");
+    clickSound.volume = 0.28;
+
+    // Bouton play/pause musique (création et insertion)
+    const btn = document.createElement("button");
+    btn.textContent = "▶ Jouer la musique";
+    btn.style.position = "fixed";
+    btn.style.bottom = "20px";
+    btn.style.right = "20px";
+    btn.style.padding = "12px 20px";
+    btn.style.background = "#b51a2c";
+    btn.style.color = "#fff";
+    btn.style.border = "none";
+    btn.style.borderRadius = "8px";
+    btn.style.cursor = "pointer";
+    btn.style.fontWeight = "600";
+    btn.style.fontSize = "14px";
+    btn.style.boxShadow = "0 4px 12px rgba(181,26,44,0.6)";
+    document.body.appendChild(btn);
+
+    // Gestion lecture/pause musique
+    let isPlaying = false;
+    btn.addEventListener("click", () => {
+      if (!isPlaying) {
+        bgMusic.play().catch(err => console.warn("Erreur lecture audio :", err));
+        btn.textContent = "⏸ Pause musique";
+      } else {
+        bgMusic.pause();
+        btn.textContent = "▶ Jouer la musique";
+      }
+      isPlaying = !isPlaying;
+      // Jouer son clic uniquement quand on lance la musique (optionnel)
+      if (isPlaying) {
+        clickSound.currentTime = 0;
+        clickSound.play().catch(() => {});
+      }
+    });
+
+    // Pour jouer un son au clic sur la lettre (exemple)
+    const letter = document.querySelector(".letter");
+    letter.addEventListener("click", () => {
+      clickSound.currentTime = 0;
+      clickSound.play().catch(() => {});
+    });
+
+    // Précharger les sons pour éviter délai au premier clic
+    bgMusic.load();
+    clickSound.load();
+  });
+</script>
+
