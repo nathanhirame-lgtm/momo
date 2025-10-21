@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<meta name="theme-color" content="#070609">
+<title>— pour Laurah —</title>
+<meta name="description" content="Une lettre sombre et brute. Déclaration noire / rock pour Laurah.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#070609;
+    --card:#0f1113;
+    --accent:#b51a2c; 
+    --muted:#9aa0a6;
+    --glass: rgba(255,255,255,0.03);
+  }
+  html,body{height:100%;margin:0;font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+  body{
+    background:
+      radial-gradient(600px 400px at 10% 20%, rgba(139,18,28,0.10), transparent 6%),
+      radial-gradient(500px 300px at 90% 80%, rgba(20,20,40,0.06), transparent 8%),
+      linear-gradient(180deg,var(--bg), #020203 60%);
+    color:#e8e8ea;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:30px;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow:hidden;
+  }
+
+  .stage{
+    width:100%;
+    max-width:980px;
+    border-radius:18px;
+    padding:38px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7), inset 0 1px 0 var(--glass);
+    position:relative;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,0.02);
+  }
+
+  /* Rune header */
+  .rune {
+    display:flex;
+    gap:14px;
+    align-items:center;
+    margin-bottom:18px;
+  }
+  .rune .mark{
+    width:68px;height:68px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,#0e0f11, rgba(255,255,255,0.01));
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .rune svg{width:46px;height:46px;opacity:0.95;filter:drop-shadow(0 6px 18px rgba(179,59,74,0.12));}
+
+  h1{
+    font-family: "Cinzel", Georgia, serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:1px;
+    font-size:28px;
+    color:#f7f7f8;
+    text-transform:none;
+  }
+  p.sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+  .layout{
+    display:grid;
+    grid-template-columns: 1fr 320px;
+    gap:28px;
+    margin-top:22px;
+  }
+
+  /* main letter area */
+  .letter {
+    background: linear-gradient(180deg, rgba(255,255,255,0.006), rgba(255,255,255,0.004));
+    border:1px solid rgba(255,255,255,0.02);
+    padding:28px;
+    border-radius:12px;
+    min-height:320px;
+    position:relative;
+    overflow:hidden;
+  }
+
+  .paper {
+    font-family: "Cormorant Garamond", "Georgia", serif;
+    font-size:18px;
+    line-height:1.7;
+    color:#efeef0;
+    letter-spacing:0.2px;
+    text-shadow: 0 2px 18px rgba(0,0,0,0.6);
+    white-space:pre-wrap;
+  }
+
+  .sig {
+    margin-top:28px;
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .sig .glyph {
+    width:54px;height:54px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-weight:700;
+    background:linear-gradient(135deg, rgba(179,59,74,0.08), rgba(0,0,0,0.06));
+    border:1px solid rgba(255,255,255,0.02);
+    font-family:monospace;
+    color:#f1e9ea;
+    transform:rotate(-8deg);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.6);
+  }
+  .sig .by {font-size:13px;color:var(--muted);}
+
+  .side {
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    align-items:stretch;
+  }
+
+  .monolith {
+    height:240px;
+    border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+    border:1px solid rgba(255,255,255,0.02);
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .sigsvg { width:220px;height:220px; display:block; filter:drop-shadow(0 20px 40px rgba(0,0,0,0.7)); }
+
+  .grain::after{
+    content:"";
+    pointer-events:none;
+    position:absolute;inset:0;
+    background-image: radial-gradient(#111 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity:0.02;
+    mix-blend-mode:overlay;
+  }
+
+  .scan {
+    position:absolute;inset:0;pointer-events:none;
+    background: linear-gradient(90deg, transparent 45%, rgba(255,255,255,0.01) 50%, transparent 55%);
+    background-size: 100% 6px;
+    mix-blend-mode:overlay;
+    opacity:0.6;
+  }
+
+  footer { margin-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;align-items:center;opacity:0.9}
+  footer .left{opacity:0.8}
+
+  @media (max-width:920px){
+    .layout{grid-template-columns:1fr; }
+    .monolith{height:200px}
+  }
+
+  @keyframes wobble {
+    0%{ transform: translateY(0) rotate(0deg); }
+    50%{ transform: translateY(-6px) rotate(-2deg); }
+    100%{ transform: translateY(0) rotate(0deg); }
+  }
+  .mark-wobble{ animation: wobble 6.4s ease-in-out infinite; transform-origin:center; }
+</style>
+</head>
+<body>
+  <div class="stage grain" role="main" aria-label="Lettre">
+    <!-- En-tête visuel -->
+    <div class="rune">
+      <div class="mark mark-wobble" aria-hidden>
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0%" stop-color="#b33b4a"/>
+              <stop offset="100%" stop-color="#3b1b2b"/>
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" rx="12" fill="url(#g1)"/>
+          <g transform="translate(12,12) scale(0.76)" fill="none" stroke="#110507" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.96">
+            <path d="M10 56 C 28 18, 62 18, 82 56" />
+            <path d="M26 44 L36 70 L50 54 L64 70 L74 44" />
+            <circle cx="50" cy="24" r="6" />
+          </g>
+        </svg>
+      </div>
+      <div>
+        <h1>— pour Laurah —</h1>
+        <p class="sub">une lettre noire, courte comme une nuit</p>
+      </div>
+    </div>
+
+    <!-- Layout principal -->
+    <div class="layout">
+      <!-- Lettre -->
+      <div class="letter">
+        <div class="paper" id="paper" aria-live="polite">
+—  
+elle n’a pas besoin qu’on l’explique.
+la nuit l’entoure comme une vieille guitare,
+et chaque note saigne un tracé lumineux.
+
+je suis juste une main qui apprend encore
+à contenir la tempête que tu fais en moi.
+tu n’es pas une chose à sauver.
+tu es la chose qui m’apprend à brûler mieux.
+
+quand je pense à toi, tout se met à sonner
+comme un accord mal accordé — miraculeux.
+je veux écrire sur ta peau des mots qui ne se défont pas,
+et rester à côté comme une ampoule fatiguée,
+pour que la lumière conserve l’odeur des heures.
+
+— nathan
+        </div>
+
+        <div class="sig">
+          <div class="glyph">⸸</div>
+          <div class="by">— N.</div>
+        </div>
+      </div>
+
+      <!-- Colonne de droite -->
+      <aside class="side">
+        <div class="monolith">
+          <!-- Glyphe animé -->
+          <svg class="sigsvg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+            <defs>
+              <linearGradient id="lg" x1="0" x2="1">
+                <stop offset="0%" stop-color="#ff7a87"/>
+                <stop offset="100%" stop-color="#b33b4a"/>
+              </linearGradient>
+              <filter id="blur">
+                <feGaussianBlur stdDeviation="6" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <rect x="0" y="0" width="300" height="300" rx="12" fill="transparent"/>
+            <g transform="translate(150,150)">
+              <circle r="92" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2"/>
+              <path id="p1" d="M-10,-70 C 40,-60 60,-20 10,20 C -20,40 -40,70 -70,30" stroke="url(#lg)" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+              <path id="p2" d="M-60,-8 C -20,-2 10,6 40,30" stroke="rgba(255,255,255,0.06)" stroke-width="3" fill="none" stroke-linecap="round"/>
+              <g id="core">
+                <rect x="-18" y="-18" width="36" height="36" rx="6" fill="rgba(179,59,74,0.14)"/>
+                <path d="M-8,0 L8,0 M0,-8 L0,8" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <style>
+              #p1{ transform-origin:150px 150px; animation: drift 6s ease-in-out infinite; filter:url(#blur) }
+              #p2{ animation: shimmer 4s linear infinite; }
+              #core{ animation: pulse 3.8s ease-in-out infinite; transform-origin:150px 150px; }
+              @keyframes drift {
+                0%{ transform: translateY(0px) rotate(-2deg) scale(1) }
+                50%{ transform: translateY(-8px) rotate(2deg) scale(1.02) }
+                100%{ transform: translateY(0px) rotate(-2deg) scale(1) }
+              }
+              @keyframes shimmer {
+                0%{ opacity:0.4 }
+                50%{ opacity:1 }
+                100%{ opacity:0.4 }
+              }
+              @keyframes pulse {
+                0%{ transform: scale(1) }
+                50%{ transform: scale(1.06) }
+                100%{ transform: scale(1) }
+              }
+            </style>
+          </svg>
+        </div>
+
+        <div class="side-card">
+          <div class="side-symbol">✦ ᚠ ᛟ ⌬</div>
+          <div class="side-date">vendredi 4 juillet 2025</div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="scan"></div>
+
+    <footer>
+      <div class="left">—</div>
+      <div class="right" style="opacity:0.85;letter-spacing:0.8px;color:var(--muted);font-size:12px">pour Laurah</div>
+    </footer>
+  </div>
+
+  <!-- Overlay d'intro -->
+  <div class="intro" id="intro">
+    <div style="font-size:18px;opacity:0.85">— pour Laurah —</div>
+    <div style="margin-top:10px;font-size:13px;color:#b33b4a;opacity:0.75">
+      touchez ou cliquez pour commencer
+    </div>
+  </div>
+<!-- Effets spéciaux + Audio + Typage -->
+<style>
+  .symbol {
+    position: fixed;
+    top: 100%;
+    color: rgba(255,255,255,0.08);
+    pointer-events: none;
+    user-select: none;
+    animation: floatUp 6s ease-in forwards;
+    font-family: "Cinzel", serif;
+    text-shadow: 0 0 8px rgba(179,59,74,0.2);
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1) rotate(0deg);
+      opacity: 0;
+    }
+    10% { opacity: 0.4; }
+    50% {
+      opacity: 0.3;
+      transform: translateY(-50vh) scale(1.1) rotate(20deg);
+    }
+    100% {
+      transform: translateY(-110vh) scale(0.8) rotate(40deg);
+      opacity: 0;
+    }
+  }
+
+  /* Intro overlay */
+  .intro {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 50% 60%, rgba(179,59,74,0.12), rgba(7,6,9,0.96) 80%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: #eaeaea;
+    font-family: "Cinzel", serif;
+    letter-spacing: 1px;
+    transition: opacity 1.6s ease;
+    z-index: 9999;
+  }
+  .intro.hidden { opacity: 0; pointer-events: none; }
+
+  /* Écriture progressive */
+  .paper.typing {
+    white-space: pre-wrap;
+    overflow: hidden;
+  }
+  .cursor {
+    display: inline-block;
+    width: 0.6ch;
+    background: rgba(255,255,255,0.3);
+    animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Petit encart */
+  .side-card {
+    border-radius:10px;
+    padding:14px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.006));
+    border:1px solid rgba(255,255,255,0.02);
+  }
+  .side-symbol {
+    font-family: monospace;
+    font-size:12px;
+    color:var(--muted);
+    letter-spacing:0.6px;
+  }
+  .side-date {
+    margin-top:8px;
+    color:#e9e9ea;
+    font-size:13px;
+    line-height:1.4;
+  }
+  
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  .message {
+    font-size: 1.1em;
+    max-width: 90%;
+  }
+
+  .date {
+    font-size: 1em;
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.6em;
+  }
+
+  .message {
+    font-size: 1em;
+    line-height: 1.5;
+  }
+
+  .date {
+    font-size: 0.9em;
+  }
+}
+
+</style>
+
+<script>
+/* ====== AMBIENT SOUND ENGINE (corrigé) ====== */
+let ctx, master;
+
+function initAudio() {
+  if (ctx) return; // éviter double init
+
+  ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  master = ctx.createGain(); master.gain.value = 0.12;
+  const bass = ctx.createOscillator(); bass.type = 'sawtooth'; bass.frequency.value = 55;
+  const bassGain = ctx.createGain(); bassGain.gain.value = 0.18;
+
+  const pad = ctx.createOscillator(); pad.type = 'sine'; pad.frequency.value = 220;
+  const padGain = ctx.createGain(); padGain.gain.value = 0.06;
+
+  const lfo = ctx.createOscillator(); lfo.type='triangle'; lfo.frequency.value=0.06;
+  const lfoGain = ctx.createGain(); lfoGain.gain.value = 30;
+  lfo.connect(lfoGain);
+
+  const filter = ctx.createBiquadFilter(); filter.type='lowpass'; filter.frequency.value = 900;
+
+  // bruit blanc
+  const bufferSize = 2 * ctx.sampleRate;
+  const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const output = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) output[i] = (Math.random() * 2 - 1) * 0.5;
+  const noise = ctx.createBufferSource(); noise.buffer = noiseBuffer; noise.loop = true;
+  const noiseGain = ctx.createGain(); noiseGain.gain.value = 0.02;
+
+  const delay = ctx.createDelay(); delay.delayTime.value = 0.28;
+  const fb = ctx.createGain(); fb.gain.value = 0.52;
+  const delayGain = ctx.createGain(); delayGain.gain.value = 0.04;
+  delay.connect(fb); fb.connect(delay); delay.connect(delayGain);
+
+  const dist = ctx.createWaveShaper();
+  function makeDist(amount){
+    const k = typeof amount === 'number' ? amount : 50;
+    const n = 44100;
+    const curve = new Float32Array(n);
+    for (let i = 0; i < n; ++i) {
+      const x = i * 2 / n - 1;
+      curve[i] = (3 + k) * x * 20 * (Math.PI/180) / (Math.PI + k * Math.abs(x));
+    }
+    return curve;
+  }
+  dist.curve = makeDist(8);
+  dist.oversample = '2x';
+
+  bass.connect(bassGain); bassGain.connect(filter);
+  pad.connect(padGain); padGain.connect(filter);
+  noise.connect(noiseGain); noiseGain.connect(filter);
+
+  filter.connect(dist); dist.connect(delay); dist.connect(master); delayGain.connect(master);
+  delay.connect(delayGain);
+  master.connect(ctx.destination);
+
+  lfoGain.connect(filter.frequency);
+  lfo.start();
+
+  setInterval(()=> {
+    const d = (Math.random() - 0.5) * 30;
+    bass.detune.value = d;
+    pad.detune.value = d * 0.4;
+  }, 4000);
+
+  bass.start(0);
+  pad.start(0);
+  noise.start(0);
+
+  master.gain.setValueAtTime(0.0, ctx.currentTime);
+  master.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 3.0);
+}
+</script>
+
+
+<script>
+/* ====== SYMBOLS FLOATING ====== */
+const symbols = ['✦','⟡','❖','⧫','⌬','𖣔','𖠿','𖤐','꩜','✺'];
+
+function createSymbol(){
+  const sym = document.createElement('div');
+  sym.className = 'symbol';
+  sym.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  sym.style.left = Math.random() * 100 + 'vw';
+  sym.style.fontSize = (Math.random() * 20 + 14) + 'px';
+  sym.style.animationDuration = (Math.random() * 4 + 4) + 's';
+  sym.style.opacity = Math.random() * 0.3 + 0.1;
+  sym.style.filter = `blur(${Math.random() * 1.5}px)`;
+  document.body.appendChild(sym);
+  setTimeout(() => sym.remove(), 7000);
+}
+
+setInterval(createSymbol, 600);
+
+</script>
+<!-- Musique de fond -->
+<audio id="bgMusic" src="assets/let_the_world_burn.mp3" loop></audio>
+<script>
+const textEl = document.getElementById('paper');
+const intro = document.getElementById('intro');
+const music = document.getElementById('bgMusic');
+let content = textEl.textContent.trim();
+textEl.textContent = '';
+
+const tapSound = new Audio('assets/tap.mp3');
+tapSound.volume = 0.1;
+
+function playTap() {
+  tapSound.currentTime = 0;
+  tapSound.play().catch(e => console.log('Erreur son tap:', e));
+}
+
+function typeText(el, text, speed = 90) {
+  const chars = [...text];
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  el.appendChild(cursor);
+
+  function nextChar() {
+    if (i < chars.length) {
+      cursor.insertAdjacentText('beforebegin', chars[i]);
+      playTap();
+      i++;
+      setTimeout(nextChar, speed + Math.random() * 50);
+    } else {
+      cursor.remove();
+    }
+  }
+  nextChar();
+}
+
+function startExperience() {
+  intro.classList.add('hidden');
+
+  initAudio();
+if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+
+  setTimeout(() => {
+    textEl.classList.add('typing');
+    typeText(textEl, content, 90);
+  }, 1200);
+
+  music.play().catch(e => console.log('Erreur lecture musique:', e));
+}
+
+intro.addEventListener('click', startExperience);
+intro.addEventListener('touchstart', startExperience);
+</script>
+</script>
+</body>
+</html>
